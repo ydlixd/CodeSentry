@@ -1,9 +1,18 @@
 <div align="center">
   <h1>码巡 CodeSentry</h1>
-  <p>面向研发流程的开源代码审查与静态安全扫描平台</p>
+  <p><strong>可本地部署的代码审查与静态安全扫描平台</strong></p>
+  <p>仓库接入 → 扫描 → 问题闭环 → 质量门禁 → 报告 → 审计证据</p>
   <p>
+    <a href="https://github.com/ydlixd/CodeSentry/releases/latest"><img src="https://img.shields.io/github/v/release/ydlixd/CodeSentry?style=flat-square&label=download" alt="Latest release"></a>
     <a href="https://github.com/ydlixd/CodeSentry/actions/workflows/ci.yml"><img src="https://github.com/ydlixd/CodeSentry/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License"></a>
+    <img src="https://img.shields.io/badge/Java-17%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 17+">
+  </p>
+  <p>
+    <a href="#快速开始">快速开始</a> ·
+    <a href="https://github.com/ydlixd/CodeSentry/releases/latest">下载安装包</a> ·
+    <a href="docs/ARCHITECTURE.md">架构文档</a> ·
+    <a href="#english">English</a>
   </p>
 </div>
 
@@ -15,11 +24,16 @@ CodeSentry（码巡）把 **仓库接入、扫描调度、规则检测、问题�
 
 后端使用 Java 17 + Spring Boot，前端使用 Vue 3 + TypeScript，元数据保存在 MySQL 8；首次启动由 Flyway 自动建表和初始化，内置规则引擎可独立工作，也可选用本机 Semgrep 增强检测。
 
-![CodeSentry 登录页](docs/screenshots/login.png)
+![CodeSentry 风险总览](docs/screenshots/dashboard.png)
 
-![CodeSentry 工作台](docs/screenshots/dashboard.png)
+<details>
+<summary>更多界面截图：问题清单、登录页</summary>
 
 ![CodeSentry 问题清单](docs/screenshots/issues.png)
+
+![CodeSentry 登录页](docs/screenshots/login.png)
+
+</details>
 
 ## 核心能力
 
@@ -176,3 +190,9 @@ pwsh -NoProfile -File code\scripts\smoke-test.ps1 -Base http://127.0.0.1:18081/a
 ## 参与贡献
 
 欢迎提交问题、测试、文档和通用规则改进。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，并确保不包含任何真实客户信息、凭据或未获授权的规则包。
+
+## English
+
+**CodeSentry** is a self-hostable code review and static security scanning platform for R&D teams. It connects repositories, runs built-in regex/keyword rules or an optional Semgrep engine, tracks findings from assignment through retest, enforces quality gates, and produces PDF / Excel / Word reports plus verifiable audit evidence.
+
+The repository includes a Java 17 / Spring Boot 3 backend, a Vue 3 console, MySQL 8 migrations, an Apache-2.0 license, and a v1.0.0 [release package](https://github.com/ydlixd/CodeSentry/releases/latest) with SHA256 checksums. See [Quick start](#快速开始) for setup with Docker-based MySQL; the UI and detailed documentation are currently in Chinese. Issues and contributions are welcome.
