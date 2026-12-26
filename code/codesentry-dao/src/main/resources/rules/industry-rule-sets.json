@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "ruleSets": [
+    {
+      "code": "RS-INDUSTRY-FIN",
+      "name": "金融行业基线（等保三级 + 监管要求）",
+      "scope": "SYSTEM",
+      "description": "面向银行/保险/证券：注入、加密、凭证、反序列化、XML 解析全量纳入；依赖漏洞计入；代码规范类仅保留阻断相关项。",
+      "filter": {
+        "categories": [
+          "SECURITY",
+          "SECRET",
+          "DEPEND"
+        ],
+        "severities": [
+          "CRITICAL",
+          "HIGH",
+          "MEDIUM"
+        ]
+      }
+    },
+    {
+      "code": "RS-INDUSTRY-GOV",
+      "name": "政务行业基线（等保合规）",
+      "scope": "SYSTEM",
+      "description": "面向政务云/事业单位：以等保三级的身份鉴别、访问控制、数据完整性、安全审计为主线，安全类规则全量，质量类只保留可审计相关项。",
+      "filter": {
+        "categories": [
+          "SECURITY",
+          "SECRET"
+        ],
+        "severities": [
+          "CRITICAL",
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ],
+        "excludeCwe": []
+      }
+    },
+    {
+      "code": "RS-INDUSTRY-WEB",
+      "name": "互联网行业基线（OWASP Top 10）",
+      "scope": "SYSTEM",
+      "description": "面向互联网应用：以 OWASP Top 10 为主线，重点覆盖注入、XSS、SSRF、反序列化、失效访问控制与前端安全问题。",
+      "filter": {
+        "cweIds": [
+          "CWE-79",
+          "CWE-89",
+          "CWE-78",
+          "CWE-502",
+          "CWE-918",
+          "CWE-611",
+          "CWE-22",
+          "CWE-434",
+          "CWE-95",
+          "CWE-798",
+          "CWE-327",
+          "CWE-338"
+        ]
+      }
+    },
+    {
+      "code": "RS-INDUSTRY-ICS",
+      "name": "制造/工控行业基线",
+      "scope": "SYSTEM",
+      "description": "面向生产制造与工控外围系统：重点覆盖命令执行、路径穿越、明文传输、弱加密等易被横向利用的问题，弱化纯风格类规则。",
+      "filter": {
+        "cweIds": [
+          "CWE-78",
+          "CWE-22",
+          "CWE-319",
+          "CWE-327",
+          "CWE-798",
+          "CWE-611",
+          "CWE-502",
+          "CWE-89"
+        ]
+      }
+    },
+    {
+      "code": "RS-QUALITY-BASE",
+      "name": "代码质量基线（非阻断）",
+      "scope": "SYSTEM",
+      "description": "只看代码质量与编码规范：异常处理、资源释放、并发、可维护性，不含安全阻断项，适合作为日常巡检的补充规则集。",
+      "filter": {
+        "categories": [
+          "QUALITY",
+          "STYLE"
+        ]
+      }
+    },
+    {
+      "code": "RS-CWE-TOP25",
+      "name": "CWE Top 25 专项",
+      "scope": "SYSTEM",
+      "description": "对齐 2024 版 CWE Top 25 中最软件缺陷，用于合规审计与专项治理。",
+      "filter": {
+        "cweIds": [
+          "CWE-79",
+          "CWE-89",
+          "CWE-78",
+          "CWE-502",
+          "CWE-22",
+          "CWE-352",
+          "CWE-434",
+          "CWE-918",
+          "CWE-611",
+          "CWE-798",
+          "CWE-327",
+          "CWE-338",
+          "CWE-95",
+          "CWE-117",
+          "CWE-209",
+          "CWE-390",
+          "CWE-396",
+          "CWE-404",
+          "CWE-400",
+          "CWE-489"
+        ]
+      }
+    }
+  ]
+}

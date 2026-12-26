@@ -1,0 +1,149 @@
+server:
+  port: 18081
+  shutdown: graceful
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  tomcat:
+    threads:
+      max: 400
+      min-spare: 40
+    accept-count: 200
+    max-connections: 8192
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript
+
+spring:
+  application:
+    name: codesentry
+  profiles:
+    active: ${CS_PROFILE:dev}
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:codesentry}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false&rewriteBatchedStatements=true
+    username: ${DB_USERNAME:codesentry}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: codesentry-pool
+      # I7 压测结论：20 连接在 200 并发下 10s 即打满并全程排队，调整为 60 并缩短获取超时
+      maximum-pool-size: 60
+      minimum-idle: 10
+      connection-timeout: 5000
+      idle-timeout: 600000
+      max-lifetime: 1740000
+      keepalive-time: 120000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    out-of-order: false
+    # 种子数据中的通知模板包含 ${title} 之类的占位符，不能被 Flyway 当作变量替换
+    placeholder-replacement: false
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: always
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 100MB
+  web:
+    resources:
+      static-locations: classpath:/static/,file:./web/dist/
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: input
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+codesentry:
+  security:
+    # 留空时由 SecurityKeyService 在数据目录生成并持久化随机密钥；生产可显式注入。
+    jwt-secret: ${CS_JWT_SECRET:}
+    access-ttl-minutes: 120
+    refresh-ttl-days: 7
+    issuer: codesentry
+    credential-key: ${CS_CREDENTIAL_KEY:}
+    key-dir: ${CS_KEY_DIR:./data/keys}
+    # 默认只允许本机 Vite 开发端口；同源部署无需跨域，可按需用逗号分隔显式配置。
+    allowed-origins: ${CS_ALLOWED_ORIGINS:http://127.0.0.1:5173,http://localhost:5173}
+  engine:
+    # all：Semgrep 与内置引擎并行（Semgrep 负责正则/关键字，内置补齐度量类规则），按规则+文件+行去重
+    # 可选 auto（优先 Semgrep）/ semgrep / builtin
+    runtime: all
+    max-concurrency: 4
+    timeout-seconds: 300
+    max-file-size-kb: 1024
+    semgrep:
+      enabled: true
+      # 主机安装路径；也可只写 semgrep 走 PATH
+      binary: ${CS_SEMGREP_BINARY:semgrep}
+      # 追加社区规则集，逗号分隔，如 p/java,p/python
+      configs: ""
+      timeout-seconds: 240
+    max-files: 20000
+    workspace: ./data/workspace
+  scan:
+    async-threshold: 5000
+    artifact-dir: ./data/artifacts
+    # 默认排除：测试代码、测试固件、样例与规则库自身的数据文件。
+    # 这些路径下的字符串常量（如规则样例 getRuntime().exec(）会被误判为真实缺陷，
+    # 行业惯例是测试与样例不纳入安全门禁；如需扫描测试代码，在任务上覆盖 pathExclude 即可。
+    default-excludes: "**/test/**,**/tests/**,**/__tests__/**,**/fixtures/**,**/samples/**,**/mock/**,**/mocks/**,**/*Test.java,**/*Tests.java,**/*.spec.ts,**/*.spec.js,**/*.test.ts,**/*.test.js,**/rules/**,*.md,*.MD,**/*.md,**/*.MD,*.txt,**/*.txt"
+    incremental:
+      # 增量扫描：变更集合 + 一跳扩散后的文件上限
+      max-files: 300
+      max-expand: 200
+  report:
+    output-dir: ./data/reports
+    retention-days: 365
+    async-threshold: 5000
+  audit:
+    chain-enabled: true
+    export-expire-hours: 24
+  exclusion:
+    cache-ttl-seconds: 300
+  init:
+    enabled: true
+    admin-username: admin
+    # 留空时首次初始化生成随机口令并打印到启动日志；生产可显式注入。
+    admin-password: ${CS_ADMIN_PASSWORD:}
+    demo-data: ${CS_DEMO_DATA:true}
+    # 演示仓库默认使用当前工作目录；也可显式指向被扫描源码目录。
+    demo-repo-url: ${CS_DEMO_REPO_URL:}
+
+logging:
+  level:
+    root: INFO
+    # 压测结论：DEBUG 会同步写每条 SQL 与参数，20 并发下把请求拖到 13s，默认改为 INFO
+    com.codesentry: INFO
+    com.codesentry.dao.mapper: WARN
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"

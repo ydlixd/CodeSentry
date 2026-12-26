@@ -1,0 +1,35 @@
+# ===== 构建产物与依赖 =====
+code/**/target/
+code/web/node_modules/
+code/web/dist/
+code/web/.tmp/
+**/__pycache__/
+
+# ===== 运行数据：数据库、工作区、报表、源码包、密钥 =====
+data/
+code/data/
+*.mv.db
+*.trace.db
+*.log
+*.tmp
+*.bak
+
+# ===== 密钥与本地环境 =====
+/.env
+/.env.*
+!/.env.example
+*-private.pem
+*.p12
+*.pfx
+*.key
+keys/
+
+# ===== IDE / 系统 =====
+.idea/
+**/*.iml
+.vscode/
+**/.settings/
+**/.classpath
+**/.project
+Thumbs.db
+.DS_Store

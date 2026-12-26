@@ -1,0 +1,15 @@
+CodeSentry (码巡)
+Copyright 2026 ydlixd and CodeSentry contributors
+
+This product includes software developed by third parties.
+
+Spring Boot, Spring Framework, Spring Security, MyBatis-Plus, Flyway,
+Apache POI, OpenPDF, Jackson, JJWT and other dependencies are distributed
+under their respective open source licenses. See the dependency manifests
+for their exact versions and license terms.
+
+Vue, Vite, TypeScript, Pinia, Vue Router, Axios and Arco Design Vue are
+distributed under their respective licenses.
+
+All third-party names and trademarks remain the property of their
+respective owners.
